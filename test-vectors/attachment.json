@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "version": 2,
+    "message": "File example",
+    "files": [
+      {
+        "id": "d00f9d78-c201-4667-8093-d69f9bab16aa",
+        "name": "example.bin",
+        "size": 27,
+        "key": "WWDLH2A04WQ5cUqjyha4161e4KdDWvS3Bnhcwj77VIE=",
+        "header": "jb8OhKXRsCLewTFbX0cKWNdYTp/Ul8bw"
+      }
+    ]
+  },
+  "ciphertextBase64": "zPXVLUvkGlOu7DLNnXE4iEbGzjCW3dIX7Zjnouwg8oCBB1RM1vnYMu7siR8=",
+  "plaintextHex": "00010203040506070809aabbccddeefffe000107080902deadbeef"
+}

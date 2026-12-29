@@ -1,0 +1,16 @@
+[
+  {
+    "message": "Meet me at the station at seven.",
+    "encryptedContent": "eGIxX-k9CE53LZ8hN8ubheP-52k85otzqXj41iRlwLz4RMPWi-1mNdvMc6IWlMyla_I_q5ShmQNMOSxGr53YgdfcQq2op76AB-bEIg",
+    "secret": {
+      "linkKey": "-b3exkCjW3yr97oCcTOL2uLF8yZDZOL6KWi_Nb7uTw0"
+    }
+  },
+  {
+    "message": "The spare key is under the blue flowerpot.",
+    "encryptedContent": "eGExX6mYbOkn6Wx1ezTMax-KwtWmOKPc62R0J01S-kU8jaSzgC2Xiexkk9LMjEjhm5T-wejJDyH_BzE-o-pROcKNQSACqK5fl7k7iYOH7u7cnjUuMsRYcHF7nIhgwTXW4ffXkTtC",
+    "secret": {
+      "password": "example only 2026"
+    }
+  }
+]
