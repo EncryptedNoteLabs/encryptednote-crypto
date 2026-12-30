@@ -3,8 +3,17 @@ import type { EncryptedNote } from "./note.js";
 
 const noteIdPattern = /^[A-Za-z0-9_-]+$/;
 
+function parseUrl(value: string): URL {
+  try {
+    return new URL(value);
+  } catch {
+    // Native URL errors can retain the entire secret fragment.
+    throw new Error("Invalid URL");
+  }
+}
+
 function shareOrigin(value: string): string {
-  const url = new URL(value);
+  const url = parseUrl(value);
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
 
   if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
@@ -32,7 +41,7 @@ export function createShareLink(origin: string, noteId: string, note: EncryptedN
 }
 
 export function parseShareLink(link: string, expectedOrigin: string) {
-  const url = new URL(link);
+  const url = parseUrl(link);
   const noteId = url.pathname.split("/")[2];
 
   if (

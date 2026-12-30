@@ -20,6 +20,13 @@ function frameTag(final: boolean) {
     : sodium.crypto_secretstream_xchacha20poly1305_TAG_MESSAGE;
 }
 
+function frameBlob(bytes: Uint8Array): Blob {
+  // Blob snapshots the frame before the caller clears its buffer.
+  if (!(bytes.buffer instanceof ArrayBuffer)) throw new Error("Unexpected frame buffer");
+
+  return new Blob([new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength)]);
+}
+
 // sodium.js 0.8.4 returns a native pointer without a public stream disposer.
 function releaseStream(state: unknown) {
   const { libsodium } = sodium as unknown as {
@@ -45,9 +52,11 @@ export async function encryptAttachment(file: Blob): Promise<{
   await sodium.ready;
 
   const key = sodium.crypto_secretstream_xchacha20poly1305_keygen();
-  const { state, header } = sodium.crypto_secretstream_xchacha20poly1305_init_push(key);
+  let stream;
 
   try {
+    stream = sodium.crypto_secretstream_xchacha20poly1305_init_push(key);
+    const { state, header } = stream;
     const frames: Blob[] = [];
 
     for (let offset = 0; offset < file.size; offset += FRAME_BYTES) {
@@ -58,7 +67,7 @@ export async function encryptAttachment(file: Blob): Promise<{
         const frame = sodium.crypto_secretstream_xchacha20poly1305_push(
           state, chunk, null, frameTag(end === file.size),
         );
-        frames.push(new Blob([new Uint8Array(frame)]));
+        frames.push(frameBlob(frame));
       } finally {
         sodium.memzero(chunk);
       }
@@ -80,7 +89,7 @@ export async function encryptAttachment(file: Blob): Promise<{
     };
   } finally {
     sodium.memzero(key);
-    releaseStream(state);
+    if (stream) releaseStream(stream.state);
   }
 }
 
@@ -163,7 +172,7 @@ export async function decryptAttachment(
           throw new Error("Invalid attachment frame");
         }
 
-        parts.push(new Blob([new Uint8Array(result.message)]));
+        parts.push(frameBlob(result.message));
       } finally {
         sodium.memzero(result.message);
       }

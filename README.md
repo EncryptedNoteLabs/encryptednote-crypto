@@ -12,12 +12,23 @@ Use Node.js 22.13 or later and npm. Run these commands from the package director
 npm ci --ignore-scripts
 npm run typecheck
 npm test
-npm pack --dry-run
+npm run verify:package
 ```
 
 The tests build the ESM modules and exercise the package entry point. Imports in the examples resolve locally after building. See [build verification](docs/verification.md) for comparing two builds and reviewing the npm archive.
 
 The file tests in `tests/files.test.mjs` encrypt and restore JPEG, PNG, PDF, ZIP, MP4 and multilingual text files with both generated keys and passwords. They compare every recovered byte with the original. Run `npm run build` and then `node --test tests/files.test.mjs` to check just these files.
+
+### Browser checks
+
+Run the same mobile profiles as CI from the package directory.
+
+```sh
+npx --no-install playwright install --only-shell chromium webkit
+npm run test:browser
+```
+
+Playwright runs Chromium with a Pixel 8 profile and WebKit with an iPhone 15 profile. The tests serve synthetic fixtures in memory and check existing shares, password retries, corrupted files, mixed attachments and a 250 MiB note. See [verification](docs/verification.md#browser-verification) for measurement limits and the physical phone checklist.
 
 | Start here | What to review |
 | --- | --- |

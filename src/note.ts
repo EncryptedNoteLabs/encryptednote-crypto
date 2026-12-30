@@ -35,9 +35,10 @@ export async function encryptNote(
   await sodium.ready;
   const nonce = sodium.randombytes_buf(24);
   const { tag, salt, key, linkKey } = await prepareKey(options);
-  const plaintext = utf8.encode(message);
+  let plaintext;
 
   try {
+    plaintext = utf8.encode(message);
     const ciphertext = sodium.crypto_aead_xchacha20poly1305_ietf_encrypt(
       plaintext, null, null, nonce, key,
     );
@@ -48,7 +49,7 @@ export async function encryptNote(
     return { encryptedContent, linkKey };
   } finally {
     sodium.memzero(key);
-    sodium.memzero(plaintext);
+    if (plaintext) sodium.memzero(plaintext);
   }
 }
 

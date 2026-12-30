@@ -108,3 +108,22 @@ test("offline tool takes secrets on stdin and does not print them on failure", (
   assert.equal(invalid.stdout, "");
   assert(!invalid.stderr.includes(vectors[0].secret.linkKey));
 });
+
+test("malformed links do not expose the input through parser errors", () => {
+  const marker = "synthetic-fragment";
+  const invalid = "invalid#" + marker;
+
+  for (const parse of [
+    () => parseShareLink(invalid, origin),
+    () => parseShareLink(origin + "/view-note/example", invalid),
+  ]) {
+    assert.throws(parse, error => {
+      assert.equal(error.message, "Invalid URL");
+      assert.equal(error.cause, undefined);
+      assert.ok(!error.stack.includes(marker));
+      assert.ok(!JSON.stringify(error).includes(marker));
+
+      return true;
+    });
+  }
+});

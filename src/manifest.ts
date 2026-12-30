@@ -71,7 +71,15 @@ export function encodeManifest(message: string, files: FileEntry[]): string {
 }
 
 export function parseManifest(text: string, expectedIds?: readonly string[]): Manifest {
-  const value: Manifest = JSON.parse(text);
+  let value: Manifest;
+
+  try {
+    value = JSON.parse(text);
+  } catch {
+    // JSON parser errors can quote plaintext or attachment keys.
+    throw new Error("Invalid attachment manifest");
+  }
+
   validateManifest(value);
 
   if (expectedIds) {

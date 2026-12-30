@@ -91,3 +91,16 @@ test("validates v2 entries, duplicate IDs and correspondence with requested file
   assert.throws(() => encodeManifest("", [{ ...entry, size: 0 }]));
   assert.throws(() => encodeManifest("", [{ ...entry, extra: true }]));
 });
+
+test("malformed manifests do not expose plaintext through parser errors", () => {
+  const marker = "synthetic-filename";
+
+  assert.throws(() => parseManifest(marker), error => {
+    assert.equal(error.message, "Invalid attachment manifest");
+    assert.equal(error.cause, undefined);
+    assert.ok(!error.stack.includes(marker));
+    assert.ok(!JSON.stringify(error).includes(marker));
+
+    return true;
+  });
+});
