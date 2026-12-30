@@ -26,7 +26,7 @@ Compare hashes and investigate any differences in the archives before release. C
 
 The browser and Node.js runtime must provide secure randomness, WebAssembly, UTF-8 encoding, Blob and Web Streams. When updating sodium.js, specifically verify the native SecretStream state disposal in src/attachment.ts against the installed wrapper. Keep the fixtures and verify both message modes and exact frame boundaries after any dependency change.
 
-The package is marked private during review. Confirm package ownership, license attribution and the security contact before a public release. Record the reviewed revision and archive digest with each release.
+Confirm package ownership, license attribution and the security contact before a public release. Record the reviewed revision and archive digest with each release. Compare a downloaded package against the recorded digest before installing.
 
 ## Automated checks
 

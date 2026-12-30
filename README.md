@@ -2,7 +2,17 @@
 
 A standalone TypeScript implementation of the EncryptedNote message, share-link and attachment formats. It uses [libsodium](https://doc.libsodium.org/) in browsers and Node.js. All inputs and outputs stay with the caller. The library has no account, storage, analytics or network integration.
 
-**Review build · 0.1.0** — npm publication is disabled. The applications still use their existing implementations. No independent security audit has been completed.
+**0.1.0 is an initial release for review.** The API may change before 1.0. No independent security audit has been completed. This project covers the client library only. See the [threat model](THREAT-MODEL.md) for what the library can and cannot protect.
+
+## Install
+
+Use an ESM project with Node.js 22.13 or later, or a browser bundler with WebAssembly support. To install the published version, run
+
+```sh
+npm install --save-exact encryptednote-crypto@0.1.0
+```
+
+For a local checkout, follow the steps below. In the browser, run password derivation in a worker to keep the interface responsive. Only send ciphertext and the required public metadata to storage.
 
 ## Review locally
 

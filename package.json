@@ -1,9 +1,20 @@
 {
   "name": "encryptednote-crypto",
   "version": "0.1.0",
-  "private": true,
   "description": "Client-side cryptography for EncryptedNote messages, share links and attachments.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EncryptedNoteLabs/encryptednote-crypto.git"
+  },
+  "homepage": "https://github.com/EncryptedNoteLabs/encryptednote-crypto#readme",
+  "bugs": {
+    "url": "https://github.com/EncryptedNoteLabs/encryptednote-crypto/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -27,6 +38,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
     "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run verify:package",
     "test:browser": "npm run build && node --test tests/browser/mobile.test.mjs",
     "verify:package": "npm run build && node tests/package.mjs"
   },
