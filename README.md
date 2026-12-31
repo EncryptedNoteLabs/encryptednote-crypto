@@ -4,6 +4,12 @@ A standalone TypeScript implementation of the EncryptedNote message, share-link 
 
 Version 1.0 defines the stable [public API](src/index.ts). No independent security audit has been completed. See the [threat model](THREAT-MODEL.md) for the scope and limitations of this client library.
 
+## Verify the library version on encryptednote.com
+
+[Run the verifier](https://github.com/EncryptedNoteLabs/encryptednote-crypto/tree/main/verification) to check whether the encryption code on encryptednote.com matches the version published on GitHub and npm. It compares both release archives, rebuilds the library and checks the JavaScript that Chromium loads when creating and opening test notes. It also confirms that the worker produces the ciphertext submitted by the editor and decrypts the note shown to the recipient.
+
+The check covers the observed Simple and Secure note flows. It cannot establish what every visitor receives or how the rest of the website handles data.
+
 ## Install
 
 Use an ESM project with Node.js 22.13 or later, or a browser bundler with WebAssembly support. To install the published version, run
