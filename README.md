@@ -2,17 +2,25 @@
 
 A standalone TypeScript implementation of the EncryptedNote message, share-link and attachment formats. It uses [libsodium](https://doc.libsodium.org/) in browsers and Node.js. All inputs and outputs stay with the caller. The library has no account, storage, analytics or network integration.
 
-**0.1.0 is an initial release for review.** The API may change before 1.0. No independent security audit has been completed. This project covers the client library only. See the [threat model](THREAT-MODEL.md) for what the library can and cannot protect.
+Version 1.0 defines the stable [public API](src/index.ts). No independent security audit has been completed. See the [threat model](THREAT-MODEL.md) for the scope and limitations of this client library.
 
 ## Install
 
 Use an ESM project with Node.js 22.13 or later, or a browser bundler with WebAssembly support. To install the published version, run
 
 ```sh
-npm install --save-exact encryptednote-crypto@0.1.0
+npm install --save-exact encryptednote-crypto@1.0.0
 ```
 
 For a local checkout, follow the steps below. In the browser, run password derivation in a worker to keep the interface responsive. Only send ciphertext and the required public metadata to storage.
+
+## Compatibility
+
+Applications using 0.1.0 can upgrade without changing calls, links or stored data. The 1.0.0 release keeps the same implementation and dependencies.
+
+- The 1.x API covers the functions and TypeScript types exported from `encryptednote-crypto`. Import from the package root. Internal files and exact error messages may change.
+- Package versions and [wire formats](docs/protocol.md) are independent. The 1.x reader supports generated-key notes (`xb1_`), password notes (`xa1_`) and version 2 attachment manifests. A package upgrade does not require re-encryption.
+- Share links use a trusted origin and no query string. Applications that add a QR marker should remove only their known marker before parsing. Message decoding preserves a leading U+FEFF character.
 
 ## Review locally
 

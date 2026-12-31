@@ -18,8 +18,8 @@ The manifest in package.json limits what goes into the archive. Inspect the file
 
 ```sh
 npm pack --ignore-scripts
-tar -tf encryptednote-crypto-0.1.0.tgz
-shasum -a 256 encryptednote-crypto-0.1.0.tgz
+tar -tf encryptednote-crypto-1.0.0.tgz
+shasum -a 256 encryptednote-crypto-1.0.0.tgz
 ```
 
 Compare hashes and investigate any differences in the archives before release. Check that the generated JavaScript and declarations correspond to the reviewed source. Consumers should verify the selected libsodium dependency versions too. The archive contains imports of external packages.
